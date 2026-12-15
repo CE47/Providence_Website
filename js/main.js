@@ -22,12 +22,12 @@
      MASTER PLAN DATA
      ===================================================== */
   const ZONES = {
-    phase5:   { n: 'Providence City: Phase 1', tag: 'Proposed', icon: 'i-building', chip: 'Providence City (4PH)',
-      t: 'The first 4PH site: long rows of 16-storey towers in Building Types A, B and C, set around courtyards, parks and a creek-side green.',
-      f: ['Building Types A, B and C, with A-1, B-1 and C-1 variants that include ground-floor commercial space', '160-slot parking building and 433 open parking slots', 'Clubhouse, community hall, parks, playgrounds and covered courts', 'Main gate, a second gate and tricycle terminals'] },
+    phase5:   { n: 'Providence City: Phase A', tag: 'Proposed', icon: 'i-building', chip: 'Providence City (Phase A)',
+      t: 'The first 4PH site: long rows of 16-storey towers set around courtyards, parks and a creek-side green.',
+      f: ['11 hectares and 31 buildings of 16 storeys each', 'Building Types A, B and C, with A-1, B-1 and C-1 variants that include ground-floor commercial space', '33,000 sqm of open space for parks, roads, recreation and other facilities', '160-slot parking building and 433 open parking slots', 'Clubhouse, community hall, central park, playgrounds and covered courts'] },
     future:   { n: '4PH Future Development', tag: 'Future', icon: 'i-leaf', chip: '4PH future development',
-      t: 'Land set aside for later 4PH phases. Across about 30 hectares, the full plan envisions 90 condominium towers and around 45,000 homes.',
-      f: ['Two reserve areas, on both sides of the creek', 'Phasing and design to be confirmed'] },
+      t: 'Land set aside for later 4PH phases. Across a 30-hectare residential zone, the full plan envisions 90 condominium towers and about 45,000 affordable housing units.',
+      f: ['20 towers targeted by the end of PBBM\u2019s term, 70 beyond', 'Two reserve areas, on both sides of the creek'] },
     avv1:     { n: 'Ara Vista Village: Phase 1', tag: 'Existing', icon: 'i-home', chip: 'AVV Phase 1',
       t: 'The established residential neighbourhood of Ara Vista Village, along the Biclatan Bypass Road.',
       f: ['Low-rise residential lots', 'Direct link to the bypass road'] },
@@ -44,8 +44,8 @@
       f: ['About 13,400 sqm', 'Linked to the AMA school campus for talent and training'] },
     clubhouse:{ n: 'Clubhouse', tag: 'Existing', icon: 'i-users', chip: 'Clubhouse',
       t: 'The Ara Vista Village clubhouse, a social hub for residents beside the creek.', f: ['Residents\u2019 gatherings and events'] },
-    church:   { n: 'Church', tag: 'Community', icon: 'i-users', chip: 'Church',
-      t: 'A place of worship reserved within the estate, next to the clubhouse.', f: ['Within walking distance of the towers'] },
+    church:   { n: 'Christ the King Church', tag: 'Community', icon: 'i-users', chip: 'Christ the King Church',
+      t: 'A church designed with soaring ceilings and green architecture, beside the clubhouse.', f: ['Within walking distance of the towers'] },
     amafuture:{ n: 'AMA School: Future Development', tag: 'Future', icon: 'i-school', chip: 'AMA future campus',
       t: 'Land reserved for the planned expansion of AMA Cavite, strengthening the link between education and industry.',
       f: ['Focus on IT, AI and cybersecurity', 'Next to the IT park and medical tourism zone'] },
@@ -55,10 +55,10 @@
     medical:  { n: 'Medical Tourism', tag: 'Proposed', icon: 'i-medical', chip: 'Medical tourism',
       t: 'Healthcare facilities planned along Crisanto M. De Los Reyes Avenue, close to the homes and the school campus.',
       f: ['Supports AMA School of Medicine\u2019s community health work', 'Easy access from the main avenue'] },
-    mall:     { n: 'Mall', tag: 'Proposed', icon: 'i-cart', chip: 'Mall',
-      t: 'A commercial mall for daily shopping, services and dining, beside the avenue.', f: ['Retail and services for the whole township'] },
-    gas:      { n: 'Gas & Retail Station', tag: 'Proposed', icon: 'i-car', chip: 'Gas station',
-      t: 'An integrated gasoline and retail station on the avenue frontage.', f: ['Convenience retail on site'] },
+    mall:     { n: 'Commercial Mall', tag: 'Proposed', icon: 'i-cart', chip: 'Mall',
+      t: 'A commercial mall for groceries, dining and daily errands, beside the avenue.', f: ['Retail and services for the whole township'] },
+    gas:      { n: 'Integrated Caltex Gas Station', tag: 'Proposed', icon: 'i-car', chip: 'Gas station',
+      t: 'An integrated Caltex gas station with retail, on the avenue frontage.', f: ['Convenience retail on site'] },
     commercial:{ n: 'Commercial Space', tag: 'Proposed', icon: 'i-cart', chip: 'Commercial space',
       t: 'Additional commercial lots at the southern end of the avenue frontage.', f: ['Shops, services and food outlets'] }
   };
@@ -421,6 +421,52 @@
 
     /* image zoom on bento/tiles as they enter */
     $$('.bn img').forEach(img => gsap.from(img, { scale: 1.25, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: img, start: 'top 92%', once: true } }));
+
+    /* parallax frames */
+    $$('[data-parallax]').forEach(w => {
+      const img = $('img', w); if (!img) return;
+      gsap.fromTo(img, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    /* clip-path image reveals */
+    $$('[data-clip]').forEach(el => {
+      gsap.fromTo(el, { clipPath: 'inset(10% 8% 10% 8% round 34px)' }, { clipPath: 'inset(0% 0% 0% 0% round 30px)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onComplete() { gsap.set(el, { clearProps: 'clipPath' }); } });
+    });
+
+    /* open-space bars grow */
+    $$('.bar').forEach(b => {
+      const fill = $('.bar-track i', b);
+      gsap.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 90%', once: true } });
+    });
+
+    /* 90-tower grid: fill in as it scrolls into view */
+    const tg = $('#towersGrid');
+    if (tg) {
+      const all = $$('i', tg), first = all.filter(i => i.classList.contains('on'));
+      first.forEach(i => i.classList.remove('on'));
+      gsap.set(all, { opacity: 0, y: 16 });
+      ScrollTrigger.create({ trigger: tg, start: 'top 85%', once: true, onEnter: () => {
+        gsap.to(all, { opacity: 1, y: 0, duration: .6, ease: 'power3.out', stagger: { each: .012, from: 'start' } });
+        first.forEach((i, k) => gsap.delayedCall(.9 + k * .07, () => i.classList.add('on')));
+      } });
+    }
+
+    /* connectivity diagram: roads draw in, pins pop */
+    const cn = $('#cnSvg');
+    if (cn) {
+      gsap.set('.cn-r', { strokeDashoffset: 1 });
+      gsap.set('.cn-lb,.cn-end,.cn-exits > g,.cn-nodes circle,.cn-lm > g,.cn-pin', { opacity: 0 });
+      const t = gsap.timeline({ scrollTrigger: { trigger: cn, start: 'top 78%', once: true } });
+      t.from('.cn-land', { opacity: 0, duration: .8 })
+       .to('.cn-r', { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', stagger: .22 }, '-=.3')
+       .to('.cn-lb,.cn-end', { opacity: 1, duration: .6, stagger: .05 }, '-=.9')
+       .to('.cn-nodes circle,.cn-exits > g', { opacity: 1, duration: .5, stagger: .06 }, '-=.4')
+       .to('.cn-lm > g', { opacity: 1, duration: .5, stagger: .1 }, '-=.2')
+       .to('.cn-pin', { opacity: 1, duration: .8, ease: 'back.out(2)' }, '-=.2');
+    }
+
+    /* mission band */
+    const mb = $('.fx-mission-big');
+    if (mb) { const w = splitWords(mb); gsap.set(w, { yPercent: 112 }); gsap.to(w, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .03, scrollTrigger: { trigger: mb, start: 'top 85%', once: true } }); }
 
     /* sticky CTA */
     const sticky = $('#stickyCta');
