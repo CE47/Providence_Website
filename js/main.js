@@ -237,9 +237,13 @@
   let closeLb = () => {};
   function initLightbox() {
     const lb = $('#lb'), img = $('#lbImg');
-    const open = src => { img.src = src.src; img.alt = src.alt; lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); lenis && lenis.stop(); document.body.style.overflow = 'hidden'; $('#lbX').focus(); };
+    const open = src => { img.className = src.photo ? 'photo' : ''; img.src = src.src; img.alt = src.alt; lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); lenis && lenis.stop(); document.body.style.overflow = 'hidden'; $('#lbX').focus(); };
     closeLb = () => { if (!lb.classList.contains('open')) return; lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); lenis && lenis.start(); document.body.style.overflow = ''; };
-    $$('[data-lightbox]').forEach(b => b.addEventListener('click', () => open({ src: b.dataset.lightbox, alt: b.dataset.alt || '' })));
+    $$('[data-lightbox]').forEach(b => {
+      const go = () => open({ src: b.dataset.lightbox, alt: b.dataset.alt || '', photo: b.dataset.lightboxType === 'photo' });
+      b.addEventListener('click', go);
+      if (b.tagName !== 'BUTTON') b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
     $('#lbX').addEventListener('click', closeLb);
     lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-scroll')) closeLb(); });
   }
