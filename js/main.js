@@ -23,8 +23,8 @@
      ===================================================== */
   const ZONES = {
     phase5:   { n: 'Providence City: Phase A', tag: 'Proposed', icon: 'i-building', chip: 'Providence City (Phase A)',
-      t: 'The first 4PH site: long rows of 16-storey towers set around courtyards, parks and a creek-side green.',
-      f: ['11 hectares and 31 buildings of 16 storeys each', 'Building Types A, B and C, with A-1, B-1 and C-1 variants that include ground-floor commercial space', '33,000 sqm of open space for parks, roads, recreation and other facilities', '160-slot parking building and 433 open parking slots', 'Clubhouse, community hall, central park, playgrounds and covered courts'] },
+      t: 'The first 4PH site, designed for space, comfort and fresh air: long rows of towers of up to 16 storeys around courtyards, parks and a creek-side green.',
+      f: ['11 hectares (110,000 sqm) with natural creekside views', '26 residential towers and 10 amenity and commercial buildings, up to 57 m high', 'Over 36,000 sqm of parks and open space (33% of the land)', 'Building Types A, B and C, with A-1, B-1 and C-1 variants that include ground-floor commercial space', '160-slot parking building and 433 open parking slots'] },
     future:   { n: '4PH Future Development', tag: 'Future', icon: 'i-leaf', chip: '4PH future development',
       t: 'Land set aside for later 4PH phases. Across a 30-hectare residential zone, the full plan envisions 90 condominium towers and about 45,000 affordable housing units.',
       f: ['20 towers targeted by the end of PBBM\u2019s term, 70 beyond', 'Two reserve areas, on both sides of the creek'] },
@@ -35,26 +35,26 @@
       t: 'The second residential phase of Ara Vista Village, next to Phase 1 and the Providence City towers.',
       f: ['Low-rise residential lots', 'Walkable to the new towers and parks'] },
     lightmfg: { n: 'Light Manufacturing', tag: 'Proposed', icon: 'i-factory', chip: 'Light manufacturing',
-      t: 'Two light-manufacturing sites inside the Special Economic Zone, planned for consumer goods, electronics and related industries.',
-      f: ['Part of the Special Economic Zone', 'Developed by Encore Mercantile Realty Corp.', 'Close to the towers, so jobs are near home'] },
+      t: 'A light manufacturing district for electronics, consumer goods and clean industries, inside the PEZA Special Economic Zone.',
+      f: ['Developed by Encore Mercantile Realty Corp.', 'Close to the towers, so jobs are near home'] },
     substation:{ n: 'Substation', tag: 'Utility', icon: 'i-sun', chip: 'Substation',
       t: 'An electrical substation serving the industrial and commercial areas of the township.', f: ['Supports the SEZ and commercial district'] },
     itpark:   { n: 'IT Park', tag: 'Proposed', icon: 'i-chip', chip: 'IT Park',
-      t: 'A technology park of roughly 13,400 sqm, planned for IT and digital-economy enterprises.',
-      f: ['About 13,400 sqm', 'Linked to the AMA school campus for talent and training'] },
+      t: 'A smart IT park of about 13,400 sqm, built for BPOs, tech startups and digital-economy jobs.',
+      f: ['About 13,400 sqm', 'Cuts daily commuting time and boosts local job opportunities in General Trias'] },
     clubhouse:{ n: 'Clubhouse', tag: 'Existing', icon: 'i-users', chip: 'Clubhouse',
       t: 'The Ara Vista Village clubhouse, a social hub for residents beside the creek.', f: ['Residents\u2019 gatherings and events'] },
     church:   { n: 'Christ the King Church', tag: 'Community', icon: 'i-users', chip: 'Christ the King Church',
       t: 'A church designed with soaring ceilings and green architecture, beside the clubhouse.', f: ['Within walking distance of the towers'] },
     amafuture:{ n: 'AMA School: Future Development', tag: 'Future', icon: 'i-school', chip: 'AMA future campus',
-      t: 'Land reserved for the planned expansion of AMA Cavite, strengthening the link between education and industry.',
-      f: ['Focus on IT, AI and cybersecurity', 'Next to the IT park and medical tourism zone'] },
+      t: 'Land reserved for the AMA Cavite campus expansion, with future-ready programs in AI, cybersecurity, coding and IT.',
+      f: ['Next to the IT park and medical tourism zone'] },
     ama:      { n: 'AMA School', tag: 'Education', icon: 'i-school', chip: 'AMA School',
-      t: 'The AMA school campus within the township. AMA Education operates around 200 schools nationwide.',
-      f: ['Education on the doorstep for residents'] },
+      t: 'The AMA Cavite campus within the township. AMA Education operates around 200 schools nationwide.',
+      f: ['Complete life-stage support from K–12 to college and healthcare'] },
     medical:  { n: 'Medical Tourism', tag: 'Proposed', icon: 'i-medical', chip: 'Medical tourism',
-      t: 'Healthcare facilities planned along Crisanto M. De Los Reyes Avenue, close to the homes and the school campus.',
-      f: ['Supports AMA School of Medicine\u2019s community health work', 'Easy access from the main avenue'] },
+      t: 'A proposed 100-bed hospital with emergency, imaging and diagnostic services, along Crisanto M. de los Reyes Avenue.',
+      f: ['Medical tourism facility', 'Easy access from the main avenue'] },
     mall:     { n: 'Commercial Mall', tag: 'Proposed', icon: 'i-cart', chip: 'Mall',
       t: 'A commercial mall for groceries, dining and daily errands, beside the avenue.', f: ['Retail and services for the whole township'] },
     gas:      { n: 'Integrated Caltex Gas Station', tag: 'Proposed', icon: 'i-car', chip: 'Gas station',
@@ -179,6 +179,30 @@
 
     // pre-select interest in form
     $$('[data-interest]').forEach(a => a.addEventListener('click', () => { const s = $('#f-interest'); if (s) s.value = a.dataset.interest; }));
+  }
+
+
+  function initFlex() {
+    const root = $('.fx-flex'); if (!root) return;
+    const tabs = $$('.fx-tab', root), imgs = $$('.fx-flex-media img', root), panels = $$('.fx-flex-panel', root), ink = $('.fx-ink', root);
+    let cur = 0, touched = false;
+    const place = t => { ink.style.width = t.offsetWidth + 'px'; ink.style.transform = `translateX(${t.offsetLeft - 6}px)`; };
+    const go = (i, fromUser) => {
+      if (fromUser) touched = true;
+      cur = i;
+      tabs.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.setAttribute('aria-selected', k === i); });
+      imgs.forEach((m, k) => m.classList.toggle('on', k === i));
+      panels.forEach((p, k) => p.classList.toggle('on', k === i));
+      root.dataset.state = i ? 'night' : 'day';
+      place(tabs[i]);
+      if (hasGsap && !reduce) gsap.fromTo(panels[i].children, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'expo.out', stagger: .08 });
+    };
+    tabs.forEach((t, k) => t.addEventListener('click', () => go(k, true)));
+    addEventListener('resize', () => place(tabs[cur]));
+    document.fonts && document.fonts.ready.then(() => place(tabs[cur]));
+    place(tabs[0]);
+    // play the morning -> evening switch once when it scrolls into view
+    if (hasGsap && !reduce) ScrollTrigger.create({ trigger: root, start: 'top 65%', once: true, onEnter: () => gsap.delayedCall(2.8, () => { if (!touched) go(1); }) });
   }
 
   function initFaq() {
@@ -464,6 +488,10 @@
        .to('.cn-pin', { opacity: 1, duration: .8, ease: 'back.out(2)' }, '-=.2');
     }
 
+    /* unit-mix bar wipes in */
+    const mtk = $('.mix-track');
+    if (mtk) gsap.fromTo(mtk, { clipPath: 'inset(0 100% 0 0 round 22px)' }, { clipPath: 'inset(0 0% 0 0 round 22px)', duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: mtk, start: 'top 90%', once: true } });
+
     /* mission band */
     const mb = $('.fx-mission-big');
     if (mb) { const w = splitWords(mb); gsap.set(w, { yPercent: 112 }); gsap.to(w, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .03, scrollTrigger: { trigger: mb, start: 'top 85%', once: true } }); }
@@ -513,6 +541,7 @@
   initMasterPlan();
   initUnits();
   initFaq();
+  initFlex();
   initForm();
   $('#yr').textContent = new Date().getFullYear();
 
